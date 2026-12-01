@@ -1566,13 +1566,13 @@ html, body {
 
 /* ============ Xmas: Product Showcase as category cards + variant window ============ */
 .sc-grid {
-  --sc-cols: 4;
+  --sc-cols: 3;            /* 3x3 with nine categories */
   --sc-gap: 28px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center; /* a part-filled last row sits centred */
   gap: var(--sc-gap);
-  max-width: 1240px;
+  max-width: 1060px;      /* keeps three cards from getting oversized */
   margin: 0 auto;
 }
 .sc-card {
