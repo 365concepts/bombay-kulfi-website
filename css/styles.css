@@ -1520,3 +1520,23 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .xmas-sticker, .xmas-sticker:hover, .xmas-sticker.is-poked { animation: none; }
 }
+
+/* ============ Xmas: Meet Gulabo on green ============ */
+.gulabo { background-color: #224F2E; }
+.gulabo .gulabo-copy .section-h,
+.gulabo .gulabo-copy p { color: #FFFFFF; }
+.gulabo-video {
+  top: 64px;
+  bottom: 64px;
+  height: calc(100% - 128px);
+}
+@media (max-width: 1024px) {
+  .gulabo-video {
+    top: auto;
+    bottom: auto;
+    width: calc(100% - 48px);
+    max-width: 560px;
+    height: auto;
+    margin: 8px auto 56px;
+  }
+}
