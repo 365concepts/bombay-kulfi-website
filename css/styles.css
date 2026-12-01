@@ -1453,8 +1453,10 @@ html, body {
 
 /* ============ Xmas hero (Merry Berry Crunch) ============ */
 .xmas-hero {
+  --xh-pad: clamp(14px, 4.5vw, 84px);
   margin-top: var(--header-h);
-  background: #224F2E; /* matches the banner's green frame */
+  background: #224F2E;
+  padding: var(--xh-pad);
   display: flex;
   justify-content: center;
   line-height: 0;
@@ -1463,6 +1465,7 @@ html, body {
   display: block;
   width: 100%;
   height: auto;
-  max-width: calc((100vh - var(--header-h)) * 1.777);
+  /* fit one screen: available height x image ratio (1720/882) */
+  max-width: calc((100vh - var(--header-h) - 2 * var(--xh-pad)) * 1.95);
 }
 .xmas-hero + .hero { margin-top: 0; }
