@@ -98,9 +98,11 @@
           <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSetGuhEL93w-iGZwlferFy9vFJ7Xa3SUbOMYJT4FGew6f7img/viewform" target="_blank" rel="noopener">Partner with Us</a>
         </div>
       </div>
-      <a class="hero-podcast-link" href="https://www.youtube.com/watch?v=xuoJQQ8vgP8" target="_blank" rel="noopener" aria-label="Watch Bombay Kulfi Ice Creams on YouTube">
-        <img class="hero-podcast" src="assets/PODCAST.png" alt="Bombay Kulfi Ice Creams — Watch on YouTube">
-      </a>
+      <div class="hero-xmas-media">
+        <video class="hero-xmas-video" muted loop playsinline preload="none" poster="assets/franchise-xmas-tree-poster.webp" aria-label="Gulabo beside a decorated Christmas tree">
+          <source src="assets/franchise-xmas-tree.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
   </section>
 
@@ -264,15 +266,15 @@
 
   <!-- ============ FRANCHISE ============ -->
   <section class="franchise" id="franchise">
-    <video class="franchise-video" muted loop playsinline preload="none" poster="assets/franchise-xmas-tree-poster.webp">
-      <source src="assets/franchise-xmas-tree.mp4" type="video/mp4">
-    </video>
     <div class="container franchise-inner">
       <div class="franchise-copy">
         <h2 class="section-h">The Jhakaas Franchise Opportunity</h2>
         <p>A royalty-free, high-yielding business model that pays for itself in under 15 months. Completely chef-less store management with 100% centralized Mumbai manufacturing supply chain.</p>
         <a class="btn btn-orange btn-serif" href="https://docs.google.com/forms/d/e/1FAIpQLSetGuhEL93w-iGZwlferFy9vFJ7Xa3SUbOMYJT4FGew6f7img/viewform" target="_blank" rel="noopener">Own a Franchise</a>
       </div>
+      <a class="franchise-podcast-link" href="https://www.youtube.com/watch?v=xuoJQQ8vgP8" target="_blank" rel="noopener" aria-label="Watch Bombay Kulfi Ice Creams on YouTube">
+        <img class="franchise-podcast" src="assets/PODCAST.png" alt="Bombay Kulfi Ice Creams — Watch on YouTube" loading="lazy">
+      </a>
     </div>
   </section>
 
@@ -365,7 +367,7 @@
     // Section videos: download only when about to scroll into view (the poster
     // frame shows until then), then play and keep repeating, even where the
     // browser holds back autoplay (Safari, iPhone Low Power Mode, data saver).
-    document.querySelectorAll('.gulabo-video, .franchise-video').forEach(function (v) {
+    document.querySelectorAll('.gulabo-video, .hero-xmas-video').forEach(function (v) {
       v.muted = true; v.defaultMuted = true; v.loop = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       var started = false, inView = false;
