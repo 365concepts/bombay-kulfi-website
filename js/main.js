@@ -169,6 +169,19 @@ const BK_MENU = [
         items: ['Jelly Belly', 'Tiramisu', 'Cookie Monster', 'Death By Chocolate', 'Chocoland']
       }
     ]
+  },
+  {
+    tab: 'Mouthful Waffles',
+    image: 'assets/Mouthful-Waffles.png',
+    tagline: 'Warm waffle. Loaded fillings. Zero self-control.',
+    columns: [
+      {
+        title: 'Mouthful Waffles',
+        items: ['Asli Milk Chocolate', 'Choco Blockbuster', 'White Chocolate', 'Biscoff Blast',
+          'Naughty Nutella', 'Teen Guna Lagaan (Triple Chocolate)', 'Cookie & Cream', 'Oreo Rama',
+          'Kit-Kat Break', 'Gems Overload']
+      }
+    ]
   }
 ];
 
