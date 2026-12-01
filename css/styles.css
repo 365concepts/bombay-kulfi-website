@@ -1892,3 +1892,53 @@ html.sc-locked { overflow: hidden; }
     margin: 48px auto 0; /* video sits above the text on phones */
   }
 }
+
+/* ============ Xmas: "Click to Celebrate" button + string lights ============ */
+.btn-celebrate {
+  background: #224F2E;
+  color: var(--cream-warm);
+  border: 2px solid var(--black);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-celebrate:hover { box-shadow: 5px 5px 0 var(--black); }
+.celebrate-star {
+  display: inline-block;
+  color: #FFC531;
+  margin-right: 2px;
+  animation: celebrate-twinkle 1.6s ease-in-out infinite;
+}
+@keyframes celebrate-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
+  50%      { transform: scale(1.25) rotate(20deg); opacity: .7; }
+}
+.nav-celebrate { flex-shrink: 0; margin-left: auto; }
+.nav-celebrate + .nav-cta { margin-left: 12px; }
+@media (max-width: 1024px) {
+  /* phones/tablets: stays visible next to the menu button */
+  .nav-celebrate { padding: 10px 14px; font-size: 14px; margin-right: 12px; }
+}
+@media (max-width: 380px) {
+  .nav-celebrate { padding: 9px 11px; font-size: 13px; margin-right: 8px; }
+}
+
+.bk-lights {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;          /* above the snow, below the variant window */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.bk-lights.is-on { opacity: 1; }
+.bk-lights svg { display: block; width: 100%; height: 100%; }
+.bk-wire path { fill: none; stroke: #1E3A22; stroke-width: 2.2; stroke-linecap: round; }
+.bk-cap { fill: #2B4A2F; }
+.bk-shine { fill: rgba(255, 255, 255, .55); }
+.bk-bulb { animation: bk-twinkle 1.4s ease-in-out infinite alternate; }
+.bk-glow { opacity: .6; animation: bk-glow 1.4s ease-in-out infinite alternate; }
+@keyframes bk-twinkle { from { opacity: 1; } to { opacity: .55; } }
+@keyframes bk-glow    { from { opacity: .75; } to { opacity: .15; } }
+@media (prefers-reduced-motion: reduce) {
+  .bk-bulb, .bk-glow, .celebrate-star { animation: none; }
+}
