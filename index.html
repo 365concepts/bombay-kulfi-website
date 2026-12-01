@@ -216,17 +216,23 @@
   <section class="showcase" id="flavours">
     <div class="container-wide">
       <h2 class="showcase-h" id="showcase-heading">The Product Showcase</h2>
-      <div class="showcase-frame">
-        <div class="tabs" role="tablist" aria-label="Product categories"></div>
-        <div class="showcase-card">
-          <div class="showcase-art" aria-hidden="true"></div>
-          <div class="showcase-card-right">
-            <div class="showcase-menu"></div>
-            <p class="showcase-tagline"></p>
-          </div>
+      <div class="sc-grid" id="sc-grid"></div>
+    </div>
+    <dialog class="sc-dialog" id="sc-dialog" aria-labelledby="sc-d-name">
+      <div class="sc-d-inner">
+        <button class="sc-d-close" type="button" aria-label="Close">&#10005;</button>
+        <div class="sc-d-art"><img class="sc-d-img" alt=""></div>
+        <div class="sc-d-body">
+          <h3 class="sc-d-name" id="sc-d-name"></h3>
+          <p class="sc-d-tag"></p>
+          <div class="sc-d-menu showcase-menu"></div>
+        </div>
+        <div class="sc-d-nav">
+          <button type="button" class="sc-d-prev"><span aria-hidden="true">&#8592;</span> <span class="sc-d-prev-name"></span></button>
+          <button type="button" class="sc-d-next"><span class="sc-d-next-name"></span> <span aria-hidden="true">&#8594;</span></button>
         </div>
       </div>
-    </div>
+    </dialog>
   </section>
 
   <!-- ============ FRANCHISE ============ -->

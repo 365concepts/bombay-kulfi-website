@@ -173,43 +173,64 @@ const BK_MENU = [
 ];
 
 
+/* Xmas build: category cards + variant window (replaces the tab UI).
+   Cards and window both read BK_MENU, so a new category is one new entry. */
 (function () {
-  const tabBar    = document.querySelector('.tabs');
-  const artEl     = document.querySelector('.showcase-art');
-  const menuEl    = document.querySelector('.showcase-menu');
-  const taglineEl = document.querySelector('.showcase-tagline');
+  const grid   = document.getElementById('sc-grid');
+  const dlg    = document.getElementById('sc-dialog');
+  if (!grid || !dlg) return;
 
-  let currentIdx = 0;
+  const dImg   = dlg.querySelector('.sc-d-img');
+  const dName  = dlg.querySelector('.sc-d-name');
+  const dTag   = dlg.querySelector('.sc-d-tag');
+  const dMenu  = dlg.querySelector('.sc-d-menu');
+  const dPrevN = dlg.querySelector('.sc-d-prev-name');
+  const dNextN = dlg.querySelector('.sc-d-next-name');
+  let current = 0;
 
-  function renderMenu(index) {
-    const category = BK_MENU[index];
+  // Lighter card image if one exists (X.png -> X-card.webp), else the original
+  function cardSrc(src) { return src.replace(/\.png$/i, '-card.webp'); }
+  function setImg(img, src) {
+    img.onerror = function () { img.onerror = null; img.src = src; };
+    img.src = cardSrc(src);
+  }
+  function count(cat) {
+    return cat.columns.reduce((n, c) => n + c.items.length, 0);
+  }
 
-    artEl.innerHTML = '';
-    const img = document.createElement('img');
-    img.src = category.image;
-    img.alt = category.tab;
-    img.className = 'showcase-cat-img';
-    artEl.appendChild(img);
+  BK_MENU.forEach((cat, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'sc-card';
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.innerHTML =
+      '<span class="sc-card-art"><img alt="" loading="lazy" width="560" height="560"></span>' +
+      '<span class="sc-card-name"></span>' +
+      '<span class="sc-card-tag"></span>' +
+      '<span class="sc-card-cta">See ' + count(cat) + ' variants <span aria-hidden="true">&#8594;</span></span>';
+    setImg(card.querySelector('img'), cat.image);
+    card.querySelector('.sc-card-name').textContent = cat.tab;
+    card.querySelector('.sc-card-tag').textContent = cat.tagline || '';
+    card.addEventListener('click', () => open(i));
+    grid.appendChild(card);
+  });
 
-    if (taglineEl) taglineEl.textContent = category.tagline || '';
-
-    menuEl.innerHTML = '';
-    menuEl.style.setProperty('--menu-cols', Math.min(category.columns.length, 3));
-
-    category.columns.forEach((col) => {
+  function render(i) {
+    const cat = BK_MENU[i];
+    current = i;
+    setImg(dImg, cat.image);
+    dImg.alt = cat.tab;
+    dName.textContent = cat.tab;
+    dTag.textContent = cat.tagline || '';
+    dMenu.innerHTML = '';
+    dMenu.style.setProperty('--menu-cols', Math.min(cat.columns.length, 3));
+    cat.columns.forEach((col) => {
       const colEl = document.createElement('div');
       colEl.className = 'menu-col';
-
       if (col.title) {
-        const h3 = document.createElement('h3');
-        h3.textContent = col.title;
-        colEl.appendChild(h3);
-      }
-      if (col.subtitle) {
-        const sub = document.createElement('p');
-        sub.className = 'col-sub';
-        sub.textContent = col.subtitle;
-        colEl.appendChild(sub);
+        const h = document.createElement('h4');
+        h.textContent = col.title;
+        colEl.appendChild(h);
       }
       const ul = document.createElement('ul');
       col.items.forEach((item) => {
@@ -224,55 +245,57 @@ const BK_MENU = [
         ul.appendChild(li);
       });
       colEl.appendChild(ul);
-      menuEl.appendChild(colEl);
+      dMenu.appendChild(colEl);
     });
+    const n = BK_MENU.length;
+    dPrevN.textContent = BK_MENU[(i - 1 + n) % n].tab;
+    dNextN.textContent = BK_MENU[(i + 1) % n].tab;
+    dlg.querySelector('.sc-d-inner').scrollTop = 0;
   }
 
-  function navigateTo(idx) {
-    currentIdx = (idx + BK_MENU.length) % BK_MENU.length;
-    tabBar.querySelectorAll('.tab').forEach((t, i) => {
-      t.classList.toggle('is-active', i === currentIdx);
-      t.setAttribute('aria-selected', String(i === currentIdx));
-    });
-    if (catLabel) catLabel.textContent = BK_MENU[currentIdx].tab;
-    renderMenu(currentIdx);
+  function open(i) {
+    render(i);
+    if (!dlg.open) {
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      document.documentElement.classList.add('sc-locked');
+    }
   }
-
-  // Build desktop tab buttons
-  BK_MENU.forEach((category, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'tab' + (i === 0 ? ' is-active' : '');
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', String(i === 0));
-    btn.textContent = category.tab;
-    btn.addEventListener('click', () => navigateTo(i));
-    tabBar.appendChild(btn);
+  function close() {
+    if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
+  }
+  dlg.addEventListener('close', () => {
+    document.documentElement.classList.remove('sc-locked');
+    const btn = grid.children[current];
+    if (btn) btn.focus({ preventScroll: true });
   });
 
-  // Build mobile arrow nav
-  const prevBtn = document.createElement('button');
-  prevBtn.className = 'showcase-arrow showcase-arrow-prev';
-  prevBtn.setAttribute('aria-label', 'Previous category');
-  prevBtn.innerHTML = '&#8592;';
+  dlg.querySelector('.sc-d-close').addEventListener('click', close);
+  dlg.querySelector('.sc-d-prev').addEventListener('click', () => render((current - 1 + BK_MENU.length) % BK_MENU.length));
+  dlg.querySelector('.sc-d-next').addEventListener('click', () => render((current + 1) % BK_MENU.length));
+  // Click on the dark backdrop (outside the panel) closes
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  // Arrow keys move between categories while open
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft')  render((current - 1 + BK_MENU.length) % BK_MENU.length);
+    if (e.key === 'ArrowRight') render((current + 1) % BK_MENU.length);
+  });
 
-  const catLabel = document.createElement('span');
-  catLabel.className = 'showcase-cat-label';
-  catLabel.textContent = BK_MENU[0].tab;
-
-  const nextBtn = document.createElement('button');
-  nextBtn.className = 'showcase-arrow showcase-arrow-next';
-  nextBtn.setAttribute('aria-label', 'Next category');
-  nextBtn.innerHTML = '&#8594;';
-
-  const mobileNav = document.createElement('div');
-  mobileNav.className = 'showcase-mobile-nav';
-  mobileNav.append(prevBtn, catLabel, nextBtn);
-  tabBar.parentNode.insertBefore(mobileNav, tabBar);
-
-  prevBtn.addEventListener('click', () => navigateTo(currentIdx - 1));
-  nextBtn.addEventListener('click', () => navigateTo(currentIdx + 1));
-
-  renderMenu(0);
+  // Phones: swipe down from the top of the sheet to close
+  const inner = dlg.querySelector('.sc-d-inner');
+  let y0 = null;
+  inner.addEventListener('touchstart', (e) => { y0 = inner.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  inner.addEventListener('touchmove', (e) => {
+    if (y0 === null) return;
+    const dy = e.touches[0].clientY - y0;
+    inner.style.transform = dy > 0 ? 'translateY(' + dy * 0.6 + 'px)' : '';
+  }, { passive: true });
+  inner.addEventListener('touchend', (e) => {
+    if (y0 === null) return;
+    const dy = e.changedTouches[0].clientY - y0;
+    inner.style.transform = '';
+    y0 = null;
+    if (dy > 110) close();
+  });
 })();
 
 /* ============ 3. Store Locator (Google Maps + Live Sheet Sync) ============ */
