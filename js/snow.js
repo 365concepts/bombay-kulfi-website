@@ -11,7 +11,8 @@
 
   /* ---------- What snow settles on ---------- */
   const BOX_SELECTORS  = '.btn, .locator-map';
-  const WORD_SELECTORS = '.hero-copy h1, .section-h, .news-h, .showcase-h, .founder-h';
+  // Headings no longer collect snow (client request 2026-12-01); buttons and the map still do.
+  const WORD_SELECTORS = '';
 
   const STORAGE_KEY = 'bk-snow';
   const isTouch  = window.matchMedia('(hover: none)').matches;
@@ -160,7 +161,7 @@
       surfaces.push(s);
     });
 
-    document.querySelectorAll(WORD_SELECTORS).forEach((el) => {
+    if (WORD_SELECTORS) document.querySelectorAll(WORD_SELECTORS).forEach((el) => {
       if (!el.__snowKey) el.__snowKey = 'e' + (++uid) + Math.random().toString(36).slice(2, 6);
       const er = el.getBoundingClientRect();
       if (er.width < 8) return;
