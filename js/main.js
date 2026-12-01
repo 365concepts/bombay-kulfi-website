@@ -182,6 +182,17 @@ const BK_MENU = [
           'Kit-Kat Break', 'Gems Overload']
       }
     ]
+  },
+  {
+    tab: 'Hot Chocolate',
+    image: 'assets/Hot-Chocolate.png',
+    tagline: 'Thick, warm and crowned with three marshmallows.',
+    columns: [
+      {
+        title: '',
+        items: [{ name: 'Hot Chocolate', note: 'with 3 marshmallows on top' }]
+      }
+    ]
   }
 ];
 
@@ -230,7 +241,7 @@ const BK_MENU = [
       '<span class="sc-card-art"><img alt="" loading="lazy" width="560" height="560"></span>' +
       '<span class="sc-card-name"></span>' +
       '<span class="sc-card-tag"></span>' +
-      '<span class="sc-card-cta">See ' + count(cat) + ' variants <span aria-hidden="true">&#8594;</span></span>';
+      '<span class="sc-card-cta">' + (count(cat) === 1 ? 'See details' : 'See ' + count(cat) + ' variants') + ' <span aria-hidden="true">&#8594;</span></span>';
     setImg(card.querySelector('img'), cat.image);
     card.querySelector('.sc-card-name').textContent = cat.tab;
     card.querySelector('.sc-card-tag').textContent = cat.tagline || '';
