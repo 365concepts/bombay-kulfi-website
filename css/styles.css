@@ -1450,3 +1450,19 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .site-header .nav-logo img.logo-gulabo { transition: none; }
 }
+
+/* ============ Xmas hero (Merry Berry Crunch) ============ */
+.xmas-hero {
+  margin-top: var(--header-h);
+  background: #224F2E; /* matches the banner's green frame */
+  display: flex;
+  justify-content: center;
+  line-height: 0;
+}
+.xmas-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: calc((100vh - var(--header-h)) * 1.777);
+}
+.xmas-hero + .hero { margin-top: 0; }
