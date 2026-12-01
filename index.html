@@ -200,7 +200,7 @@
 
   <!-- ============ MEET GULABO ============ -->
   <section class="gulabo" id="gulabo">
-    <video class="gulabo-video" autoplay muted loop playsinline>
+    <video class="gulabo-video" autoplay muted loop playsinline preload="auto" poster="assets/gulabo-xmas-poster.webp">
       <source src="assets/gulabo-xmas-lights.mp4" type="video/mp4">
     </video>
     <div class="container gulabo-inner">
@@ -328,6 +328,27 @@
       }, { passive: true });
       s.addEventListener('animationend', function (e) { if (e.animationName === 'sticker-wiggle') s.classList.remove('is-poked'); });
     });
+    // Gulabo video: make sure it autoplays and repeats, even where the browser
+    // holds back autoplay (Safari, iPhone Low Power Mode, data saver)
+    (function () {
+      var v = document.querySelector('.gulabo-video');
+      if (!v) return;
+      v.muted = true; v.defaultMuted = true; v.loop = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      function go() { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+      v.addEventListener('canplay', go);
+      v.addEventListener('ended', function () { v.currentTime = 0; go(); });
+      v.addEventListener('pause', function () { if (!document.hidden && inView) setTimeout(go, 150); });
+      var inView = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) go(); }, { threshold: 0.15 }).observe(v);
+      }
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
+      ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, go, { passive: true, once: true });
+      });
+      go();
+    })();
   </script>
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBp3CZ-foxgXKjOIV4Ab7EjwpWFmehkXZc&callback=initBKMap"></script>
 </body>

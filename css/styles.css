@@ -1529,6 +1529,14 @@ html, body {
   top: 64px;
   bottom: 64px;
   height: calc(100% - 128px);
+  /* box hugs the square video so the rounded corners land on it;
+     centred where the old 62%-wide box centred it */
+  width: auto;
+  aspect-ratio: 1 / 1;
+  right: 31%;
+  transform: translateX(50%);
+  object-fit: cover;
+  border-radius: 28px;
 }
 @media (max-width: 1024px) {
   .gulabo-video {
@@ -1537,6 +1545,9 @@ html, body {
     width: calc(100% - 48px);
     max-width: 560px;
     height: auto;
+    right: auto;
+    transform: none;
+    border-radius: 22px;
     margin: 8px auto 56px;
   }
 }
