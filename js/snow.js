@@ -19,7 +19,7 @@
   const FLAKES   = isTouch || isSmall ? 65 : 140;
   const DPR      = Math.min(window.devicePixelRatio || 1, isTouch ? 1.5 : 2);
   const CELL     = 3;          // px per heightmap column
-  const REPOSE   = 1.1;        // max height step between columns before snow slides
+  const REPOSE   = 1.6;        // max height step between columns before snow slides
   const MAX_PUFFS = 450;
 
   /* ---------- Toggle button ---------- */
@@ -150,11 +150,11 @@
       const r = el.getBoundingClientRect();
       if (r.width < 8) return;
       const isBtn = el.classList.contains('btn');
-      const maxH = isBtn ? 10 : 14;
+      const maxH = isBtn ? 17 : 20;
       const old = prev.get(el.__snowKey + ':box');
       let s;
       if (old) { s = old; resampleSurface(s, r.width); }
-      else s = makeSurface(el, 'box', 0, 0, r.width, maxH, isBtn ? 9 : 14);
+      else s = makeSurface(el, 'box', 0, 0, r.width, maxH, isBtn ? 11 : 16);
       s.key = 'box';
       s.isBtn = isBtn;
       surfaces.push(s);
@@ -166,7 +166,7 @@
       if (er.width < 8) return;
       const fs = parseFloat(getComputedStyle(el).fontSize) || 32;
       const capOffset = fs * 0.28;                 // content-box top → cap height
-      const maxH = Math.max(5, Math.min(9, fs * 0.17));
+      const maxH = Math.max(7, Math.min(15, fs * 0.28));
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       const range = document.createRange();
       let n, wi = 0;
@@ -185,7 +185,7 @@
             const old = prev.get(el.__snowKey + ':' + key);
             let s;
             if (old && Math.abs(old.w - r.width) < 1) { s = old; s.dx = dx; s.dy = dy; }
-            else s = makeSurface(el, 'word', dx, dy, r.width, maxH, 5);
+            else s = makeSurface(el, 'word', dx, dy, r.width, maxH, 6);
             s.key = key;
             surfaces.push(s);
           }
@@ -363,8 +363,8 @@
         const ci = Math.min(s.cols - 1, Math.max(0, Math.floor((f.x - s.x) / (s.w / s.cols))));
         const surfY = s.top - s.h[ci];
         // Some flakes drift past, so lower headline lines and buttons below them still collect snow.
-        if (f.prevY <= surfY && f.y >= surfY && Math.random() < (s.kind === 'word' ? 0.45 : 0.9)) {
-          deposit(s, f.x, s.isBtn ? 4.5 + f.r * 2.5 : 3 + f.r * 2.2);
+        if (f.prevY <= surfY && f.y >= surfY && Math.random() < (s.kind === 'word' ? 0.6 : 0.95)) {
+          deposit(s, f.x, s.isBtn ? 9 + f.r * 4 : 7 + f.r * 3.5);
           spawnFlake(f, false);
           break;
         }
@@ -386,35 +386,33 @@
   }
 
   function drawSurface(s) {
-    const cw = s.w / s.cols, h = s.h, base = s.top + 1;
-    ctx.beginPath();
-    ctx.moveTo(s.x, base);
-    let px = s.x, py = base - h[0];
-    ctx.lineTo(px, py);
-    for (let i = 1; i < s.cols; i++) {
-      const x = s.x + (i + 0.5) * cw, y = base - h[i];
-      ctx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
-      px = x; py = y;
+    // Only draw where snow has real depth, so thin layers never read as a line.
+    const cw = s.w / s.cols, h = s.h, base = s.top + 1.5, MIN = 1.4;
+    const grad = ctx.createLinearGradient(0, base - s.maxH, 0, base);
+    grad.addColorStop(0, '#FFFFFF');
+    grad.addColorStop(0.55, '#FBFDFF');
+    grad.addColorStop(1, '#E4ECF3');
+    ctx.fillStyle = grad;
+    let i = 0;
+    while (i < s.cols) {
+      if (h[i] < MIN) { i++; continue; }
+      let j = i;
+      while (j + 1 < s.cols && h[j + 1] >= MIN) j++;
+      const x0 = s.x + i * cw, x1 = s.x + (j + 1) * cw;
+      ctx.beginPath();
+      ctx.moveTo(x0 - cw * 0.5, base);
+      let px = x0, py = base - (h[i] - MIN) * 0.6;
+      ctx.quadraticCurveTo(x0 - cw * 0.5, py, px, py);
+      for (let k = i; k <= j; k++) {
+        const x = s.x + (k + 0.5) * cw, y = base - (h[k] - MIN) * 1.15;
+        ctx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
+        px = x; py = y;
+      }
+      ctx.quadraticCurveTo(x1 + cw * 0.5, py, x1 + cw * 0.5, base);
+      ctx.closePath();
+      ctx.fill();
+      i = j + 1;
     }
-    ctx.lineTo(s.x + s.w, base - h[s.cols - 1] * 0.3);
-    ctx.lineTo(s.x + s.w, base);
-    ctx.closePath();
-    ctx.fill();
-
-    // Cool outline along the top so the snow reads on the cream background.
-    ctx.save();
-    ctx.shadowColor = 'transparent';
-    ctx.beginPath();
-    px = s.x; py = base - h[0] * 0.3;
-    ctx.moveTo(px, py);
-    for (let i = 0; i < s.cols; i++) {
-      const x = s.x + (i + 0.5) * cw, y = base - h[i];
-      ctx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
-      px = x; py = y;
-    }
-    ctx.lineTo(s.x + s.w, base - h[s.cols - 1] * 0.3);
-    ctx.stroke();
-    ctx.restore();
   }
 
   function draw() {
@@ -430,13 +428,9 @@
 
     // Settled snow — content surfaces are clipped below the fixed header.
     ctx.save();
-    ctx.shadowColor = 'rgba(45,70,95,0.38)';
-    ctx.shadowBlur = 4;
-    ctx.shadowOffsetY = 1.5;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = 'rgba(115,145,170,0.75)';
-    ctx.lineWidth = 1.1;
-    ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(50,75,100,0.28)';
+    ctx.shadowBlur = 7;
+    ctx.shadowOffsetY = 2;
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, headerBottom, W, H - headerBottom);

@@ -1417,3 +1417,36 @@ html, body {
 @media (max-width: 640px) {
   .snow-toggle { left: 12px; bottom: 12px; width: 42px; height: 42px; }
 }
+
+/* ============ Xmas logo: Gulabo peeks up from behind on hover ============ */
+.nav-logo { position: relative; display: block; }
+.nav-logo .logo-main { position: relative; z-index: 2; }
+.logo-gulabo-clip {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;              /* her lower half stays hidden behind the logo */
+  width: 64%;
+  height: 200%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+.site-header .nav-logo img.logo-gulabo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .18));
+  transform: translateY(100%);
+  transition: transform .22s cubic-bezier(.55, 0, .75, .4);   /* quick drop back */
+}
+.nav-logo:hover img.logo-gulabo,
+.nav-logo:focus-visible img.logo-gulabo {
+  transform: translateY(8%);
+  transition: transform .34s cubic-bezier(.3, 1.5, .55, 1);   /* quick pop with a little bounce */
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nav-logo img.logo-gulabo { transition: none; }
+}
