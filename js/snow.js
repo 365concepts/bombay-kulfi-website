@@ -1,7 +1,8 @@
 /* ==========================================================================
    Bombay Kulfi Ice Creams — Xmas snow
    - Falling snow in three depth layers
-   - Snow settles on the top edge of buttons, headline words and big boxes
+   - Snow settles on the top edge of buttons and the map, and banks up along
+     the bottom of every section
    - Mouse (or finger) pushes settled snow aside
    - Fast scroll shakes snow loose; clicking a button knocks its snow off
    - Fewer flakes on phones; on/off toggle; off by default for reduced motion
@@ -13,6 +14,8 @@
   const BOX_SELECTORS  = '.btn, .locator-map';
   // Headings no longer collect snow (client request 2026-12-01); buttons and the map still do.
   const WORD_SELECTORS = '';
+  // Snowbanks along the bottom of every section = the top edge of the section after it
+  const BANK_SELECTORS = 'body > section + section, body > section + footer';
 
   const STORAGE_KEY = 'bk-snow';
   const isTouch  = window.matchMedia('(hover: none)').matches;
@@ -161,6 +164,18 @@
       surfaces.push(s);
     });
 
+    document.querySelectorAll(BANK_SELECTORS).forEach((el) => {
+      if (!el.__snowKey) el.__snowKey = 'e' + (++uid) + Math.random().toString(36).slice(2, 6);
+      const r = el.getBoundingClientRect();
+      if (r.width < 8) return;
+      const old = prev.get(el.__snowKey + ':bank');
+      let s;
+      if (old) { s = old; resampleSurface(s, r.width); }
+      else s = makeSurface(el, 'bank', 0, 0, r.width, 26, 60);
+      s.key = 'bank';
+      surfaces.push(s);
+    });
+
     if (WORD_SELECTORS) document.querySelectorAll(WORD_SELECTORS).forEach((el) => {
       if (!el.__snowKey) el.__snowKey = 'e' + (++uid) + Math.random().toString(36).slice(2, 6);
       const er = el.getBoundingClientRect();
@@ -277,7 +292,7 @@
       const s = surfaces[i];
       let r = rectCache.get(s.el);
       if (!r) { r = s.el.getBoundingClientRect(); rectCache.set(s.el, r); }
-      if (s.kind === 'box' && Math.abs(r.width - s.w) > 0.5 && r.width > 8) resampleSurface(s, r.width);
+      if ((s.kind === 'box' || s.kind === 'bank') && Math.abs(r.width - s.w) > 0.5 && r.width > 8) resampleSurface(s, r.width);
       s.x = r.left + s.dx;
       s.top = r.top + s.dy;
       s.visible = r.width > 0 && s.top > -40 && s.top < H + 20 && s.x < W && s.x + s.w > 0 &&
@@ -365,7 +380,7 @@
         const surfY = s.top - s.h[ci];
         // Some flakes drift past, so lower headline lines and buttons below them still collect snow.
         if (f.prevY <= surfY && f.y >= surfY && Math.random() < (s.kind === 'word' ? 0.6 : 0.95)) {
-          deposit(s, f.x, s.isBtn ? 9 + f.r * 4 : 7 + f.r * 3.5);
+          deposit(s, f.x, s.isBtn ? 9 + f.r * 4 : s.kind === 'bank' ? 5 + f.r * 2.5 : 7 + f.r * 3.5);
           spawnFlake(f, false);
           break;
         }
