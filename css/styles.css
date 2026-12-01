@@ -1858,3 +1858,37 @@ html.sc-locked { overflow: hidden; }
   .sc-d-nav { position: sticky; bottom: 0; background: #F5F1E8; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
   .sc-d-nav button { font-size: 14px; }
 }
+
+/* ============ Xmas: Franchise on night-sky blue with the tree video ============ */
+.franchise {
+  background-color: #0E1F3F;
+  background-image: radial-gradient(ellipse 80% 70% at 70% 15%, #1B3566 0%, rgba(14, 31, 63, 0) 70%);
+}
+.franchise .franchise-copy .section-h,
+.franchise .franchise-copy p { color: #FFFFFF; }
+.franchise-video {
+  top: 64px;
+  bottom: 64px;
+  height: calc(100% - 128px);
+  /* box hugs the square clip so the rounded corners land on it;
+     centred where the old 62%-wide box centred it */
+  width: auto;
+  aspect-ratio: 1 / 1;
+  right: 31%;
+  transform: translateX(50%);
+  object-fit: cover;
+  border-radius: 28px;
+}
+@media (max-width: 1024px) {
+  .franchise-video {
+    top: auto;
+    bottom: auto;
+    right: auto;
+    transform: none;
+    width: calc(100% - 48px);
+    max-width: 560px;
+    height: auto;
+    border-radius: 22px;
+    margin: 8px auto 56px;
+  }
+}

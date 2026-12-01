@@ -237,8 +237,8 @@
 
   <!-- ============ FRANCHISE ============ -->
   <section class="franchise" id="franchise">
-    <video class="franchise-video" autoplay loop muted playsinline>
-      <source src="assets/FRANCH-GULABO.mp4" type="video/mp4">
+    <video class="franchise-video" autoplay loop muted playsinline preload="auto" poster="assets/franchise-xmas-tree-poster.webp">
+      <source src="assets/franchise-xmas-tree.mp4" type="video/mp4">
     </video>
     <div class="container franchise-inner">
       <div class="franchise-copy">
@@ -334,11 +334,9 @@
       }, { passive: true });
       s.addEventListener('animationend', function (e) { if (e.animationName === 'sticker-wiggle') s.classList.remove('is-poked'); });
     });
-    // Gulabo video: make sure it autoplays and repeats, even where the browser
+    // Section videos: make sure they autoplay and repeat, even where the browser
     // holds back autoplay (Safari, iPhone Low Power Mode, data saver)
-    (function () {
-      var v = document.querySelector('.gulabo-video');
-      if (!v) return;
+    document.querySelectorAll('.gulabo-video, .franchise-video').forEach(function (v) {
       v.muted = true; v.defaultMuted = true; v.loop = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       function go() { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
@@ -354,7 +352,7 @@
         window.addEventListener(ev, go, { passive: true, once: true });
       });
       go();
-    })();
+    });
   </script>
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBp3CZ-foxgXKjOIV4Ab7EjwpWFmehkXZc&callback=initBKMap"></script>
 </body>
