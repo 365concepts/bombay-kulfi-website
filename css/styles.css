@@ -2104,3 +2104,25 @@ html.sc-locked { overflow: hidden; }
   .talk-play svg { width: 28px; height: 28px; }
   .talk-thumb { box-shadow: 6px 6px 0 var(--yellow); border-radius: 16px; }
 }
+
+/* ============ Talk section: black + red, upright headline ============ */
+.talk { --talk-red: #E8231E; }
+.talk-h { font: 900 46px/1.12 var(--font-sans); }   /* section-headline size, not italic */
+.talk-eyebrow, .talk-by { color: var(--talk-red); }
+.talk-thumb { box-shadow: 9px 10px 0 var(--talk-red); }
+.talk-thumb:hover, .talk-thumb:focus-visible { box-shadow: 12px 13px 0 var(--talk-red); }
+.talk-play { background: var(--talk-red); border-color: #000; }
+.talk-play svg { fill: #FFFFFF; }
+.talk-btn {
+  background: var(--talk-red);
+  color: #FFFFFF;
+  border-color: #000;
+  box-shadow: 4px 4px 0 #000;
+}
+.talk-btn:hover { box-shadow: 6px 6px 0 #000; }
+.talk-body { margin-bottom: 30px; }
+@media (max-width: 1024px) { .talk-h { font-size: 34px; } }
+@media (max-width: 640px) {
+  .talk-h { font-size: 26px; }
+  .talk-thumb { box-shadow: 6px 6px 0 var(--talk-red); }
+}
