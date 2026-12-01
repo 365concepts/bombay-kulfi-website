@@ -1659,6 +1659,7 @@ html.sc-locked { overflow: hidden; }
   box-shadow: 9px 10px 0 #1E1E1E;
   max-height: calc(100vh - 48px);
   overflow-y: auto;
+  overflow-x: hidden;
   color: var(--black);
 }
 .sc-d-close {
@@ -1685,7 +1686,7 @@ html.sc-locked { overflow: hidden; }
   border-radius: 18px 0 0 0;
 }
 .sc-d-img { width: 100%; max-width: 260px; height: auto; object-fit: contain; }
-.sc-d-body { padding: 34px 40px 28px; }
+.sc-d-body { padding: 34px 36px 28px; min-width: 0; }
 .sc-d-name { font: italic 900 34px/1.08 var(--font-sans); padding-right: 48px; }
 .sc-d-tag {
   font: italic 700 18px/1.35 var(--font-serif);
@@ -1694,12 +1695,12 @@ html.sc-locked { overflow: hidden; }
   padding-bottom: 18px;
   border-bottom: 1.5px solid #D2CCBE;
 }
-.sc-d-menu { grid-template-columns: repeat(var(--menu-cols, 3), max-content); gap: 22px 44px; }
+.sc-d-menu { grid-template-columns: repeat(var(--menu-cols, 3), minmax(0, max-content)); gap: 22px 32px; }
 .sc-d-menu .menu-col h4 {
   font: 800 19px/1 var(--font-sans);
   margin-bottom: 12px;
 }
-.sc-d-menu .menu-col li { font-size: 16px; line-height: 1.8; }
+.sc-d-menu .menu-col li { font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
 .sc-d-nav {
   grid-column: 1 / -1;
   display: flex;
