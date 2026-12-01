@@ -187,6 +187,16 @@ const BK_MENU = [
   const dPrevN = dlg.querySelector('.sc-d-prev-name');
   const dNextN = dlg.querySelector('.sc-d-next-name');
   let current = 0;
+  // [base, ray] pairs from the site palette, used round-robin per category
+  const SC_COLOURS = [
+    ['#E14C2B', '#C93E20'],   // orange
+    ['#224F2E', '#1B4225'],   // xmas green
+    ['#F8BB00', '#E5A900'],   // yellow
+    ['#E9A6C7', '#DB93B7'],   // Gulabo pink
+    ['#B3202A', '#A01A23'],   // xmas red
+    ['#255E55', '#1E4F47'],   // teal
+    ['#8D4E9D', '#7B428A'],   // purple
+  ];
 
   // Lighter card image if one exists (X.png -> X-card.webp), else the original
   function cardSrc(src) { return src.replace(/\.png$/i, '-card.webp'); }
@@ -223,30 +233,38 @@ const BK_MENU = [
     dName.textContent = cat.tab;
     dTag.textContent = cat.tagline || '';
     dMenu.innerHTML = '';
-    dMenu.style.setProperty('--menu-cols', Math.min(cat.columns.length, 3));
     cat.columns.forEach((col) => {
-      const colEl = document.createElement('div');
-      colEl.className = 'menu-col';
+      const group = document.createElement('div');
+      group.className = 'sc-d-group';
       if (col.title) {
         const h = document.createElement('h4');
         h.textContent = col.title;
-        colEl.appendChild(h);
+        group.appendChild(h);
       }
       const ul = document.createElement('ul');
+      ul.className = 'sc-chips';
       col.items.forEach((item) => {
         const li = document.createElement('li');
+        li.className = 'sc-chip';
         li.textContent = typeof item === 'string' ? item : item.name;
         if (typeof item === 'object' && item.note) {
           const note = document.createElement('span');
-          note.className = 'note';
+          note.className = 'sc-chip-note';
           note.textContent = item.note;
           li.appendChild(note);
         }
         ul.appendChild(li);
       });
-      colEl.appendChild(ul);
-      dMenu.appendChild(colEl);
+      group.appendChild(ul);
+      dMenu.appendChild(group);
     });
+    // Window size follows the category: small ones stay compact
+    const total = count(cat);
+    dlg.dataset.size = total <= 6 ? 's' : total <= 12 ? 'm' : 'l';
+    // Header sunburst colour rotates through the brand palette
+    const c = SC_COLOURS[i % SC_COLOURS.length];
+    dlg.style.setProperty('--sc-hue', c[0]);
+    dlg.style.setProperty('--sc-ray', c[1]);
     const n = BK_MENU.length;
     dPrevN.textContent = BK_MENU[(i - 1 + n) % n].tab;
     dNextN.textContent = BK_MENU[(i + 1) % n].tab;
