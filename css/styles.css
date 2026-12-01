@@ -1762,3 +1762,13 @@ html.sc-locked { overflow: hidden; }
   .sc-dialog[open] .sc-d-inner { animation: none; }
   .sc-card, .sc-card-art img { transition: none; }
 }
+
+/* ============ Xmas: Product Showcase sunburst in Christmas red ============ */
+.showcase {
+  background-color: #B3202A;
+  background-image: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    #B3202A 0deg 9deg,
+    #A01A23 9deg 18deg
+  );
+}
