@@ -1566,13 +1566,18 @@ html, body {
 
 /* ============ Xmas: Product Showcase as category cards + variant window ============ */
 .sc-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
+  --sc-cols: 4;
+  --sc-gap: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* a part-filled last row sits centred */
+  gap: var(--sc-gap);
   max-width: 1240px;
   margin: 0 auto;
 }
 .sc-card {
+  flex: 0 0 calc((100% - (var(--sc-cols) - 1) * var(--sc-gap)) / var(--sc-cols));
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1639,6 +1644,7 @@ html.sc-locked { overflow: hidden; }
   width: 100%;
   max-height: calc(100vh - 48px);
   overflow: visible;
+  margin: auto; /* the global * reset removes the browser's centring */
 }
 .sc-dialog::backdrop { background: rgba(20, 30, 15, .62); }
 .sc-dialog[open] .sc-d-inner { animation: sc-pop .26s cubic-bezier(.3,1.3,.55,1); }
@@ -1713,7 +1719,7 @@ html.sc-locked { overflow: hidden; }
 .sc-d-nav button:hover { color: var(--orange-btn); }
 
 @media (max-width: 1180px) {
-  .sc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .sc-grid { --sc-cols: 3; --sc-gap: 24px; }
 }
 @media (max-width: 860px) {
   .sc-d-inner { grid-template-columns: 1fr; }
@@ -1723,7 +1729,7 @@ html.sc-locked { overflow: hidden; }
   .sc-d-menu { grid-template-columns: repeat(var(--menu-cols, 3), minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
-  .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0 4px; }
+  .sc-grid { --sc-cols: 2; --sc-gap: 16px; padding: 0 4px; }
   .sc-card { padding: 10px 10px 14px; border-radius: 14px; box-shadow: 4px 4px 0 var(--black); }
   .sc-card-art { margin-bottom: 10px; border-radius: 10px; }
   .sc-card-name { font-size: 18px; }
