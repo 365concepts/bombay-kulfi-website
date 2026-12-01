@@ -1,13 +1,14 @@
 /* ============ Xmas: "Click to Celebrate" string lights ============
    Pressing any .js-celebrate button hangs colourful string lights around the
-   edges of the screen for 5 seconds: fade in, twinkle, fade out.
+   edges of the screen: they flicker on for 2 s, stay lit for 3 s, then fade out.
    The lights never touch the middle of the page and never block clicks. */
 (function () {
   const buttons = document.querySelectorAll('.js-celebrate');
   if (!buttons.length) return;
 
-  const TOTAL_MS = 5000;   // whole show, fades included
-  const FADE_MS  = 600;
+  const FLICKER_MS = 2000;  // bulbs sputter on
+  const STEADY_MS  = 3000;  // fully lit
+  const FADE_MS    = 700;   // fade out (matches .bk-lights transition)
   const COLOURS  = ['#FF3B3B', '#FFC531', '#3DDC84', '#3FA9F5', '#FF7AC6', '#FF8A1F', '#B77CFF'];
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -71,14 +72,12 @@
     const lamps = el('g', {});
     bulbs.forEach((b, k) => {
       const angle = Math.atan2(b.ny, b.nx) * 180 / Math.PI - 90;   // bulb hangs inward
-      const delay = (-(k * 0.37) % 1.4).toFixed(2) + 's';
-      const glow = el('circle', { cx: b.x + b.nx * 11, cy: b.y + b.ny * 11, r: 11, fill: b.colour, class: 'bk-glow' });
-      glow.style.animationDelay = delay;
+      const fk = 'bk-f' + ((k * 7) % 3);   // three flicker patterns, mixed along the string
+      const glow = el('circle', { cx: b.x + b.nx * 11, cy: b.y + b.ny * 11, r: 11, fill: b.colour, class: 'bk-glow ' + fk });
       glows.appendChild(glow);
       const g = el('g', { transform: 'translate(' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ') rotate(' + angle.toFixed(1) + ')' });
       g.appendChild(el('rect', { x: -3, y: -1, width: 6, height: 6, rx: 1.2, class: 'bk-cap' }));
-      const bulb = el('path', { d: 'M0 4 C5 4 6.5 11 6.5 14 C6.5 19 3.5 21.5 0 21.5 C-3.5 21.5 -6.5 19 -6.5 14 C-6.5 11 -5 4 0 4Z', fill: b.colour, class: 'bk-bulb' });
-      bulb.style.animationDelay = delay;
+      const bulb = el('path', { d: 'M0 4 C5 4 6.5 11 6.5 14 C6.5 19 3.5 21.5 0 21.5 C-3.5 21.5 -6.5 19 -6.5 14 C-6.5 11 -5 4 0 4Z', fill: b.colour, class: 'bk-bulb ' + fk });
       g.appendChild(bulb);
       g.appendChild(el('ellipse', { cx: -2.2, cy: 11, rx: 1.6, ry: 3.2, class: 'bk-shine' }));
       lamps.appendChild(g);
@@ -98,10 +97,9 @@
     if (layer) layer.remove();
     layer = build();
     document.body.appendChild(layer);
-    void layer.offsetWidth;                  // let the browser paint it at opacity 0 first
-    layer.classList.add('is-on');
-    hideTimer = setTimeout(() => layer && layer.classList.remove('is-on'), TOTAL_MS - FADE_MS);
-    removeTimer = setTimeout(() => { if (layer) { layer.remove(); layer = null; } }, TOTAL_MS);
+    layer.classList.add('is-on');            // on at once; the bulbs' flicker does the switching-on
+    hideTimer = setTimeout(() => layer && layer.classList.remove('is-on'), FLICKER_MS + STEADY_MS);
+    removeTimer = setTimeout(() => { if (layer) { layer.remove(); layer = null; } }, FLICKER_MS + STEADY_MS + FADE_MS);
   }
 
   buttons.forEach((b) => b.addEventListener('click', celebrate));
@@ -109,7 +107,7 @@
     if (!layer) return;
     const on = layer.classList.contains('is-on');
     const fresh = build();
-    if (on) fresh.classList.add('is-on');
+    if (on) fresh.classList.add('is-on', 'is-steady');
     layer.replaceWith(fresh);
     layer = fresh;
   });
