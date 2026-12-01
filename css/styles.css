@@ -1551,3 +1551,15 @@ html, body {
     margin: 8px auto 56px;
   }
 }
+
+/* ============ Xmas motif pattern on the green sections ============ */
+.xmas-hero,
+.gulabo {
+  background-image: url("../assets/xmas-pattern.svg");
+  background-size: 480px 480px;
+  background-repeat: repeat;
+}
+.gulabo { background-position: 140px 90px; } /* offset so the two sections don't line up */
+@media (max-width: 640px) {
+  .xmas-hero, .gulabo { background-size: 360px 360px; }
+}
