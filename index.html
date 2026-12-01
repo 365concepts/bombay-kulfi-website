@@ -201,7 +201,7 @@
 
   <!-- ============ MEET GULABO ============ -->
   <section class="gulabo" id="gulabo">
-    <video class="gulabo-video" autoplay muted loop playsinline preload="auto" poster="assets/gulabo-xmas-poster.webp">
+    <video class="gulabo-video" muted loop playsinline preload="none" poster="assets/gulabo-xmas-poster.webp">
       <source src="assets/gulabo-xmas-lights.mp4" type="video/mp4">
     </video>
     <div class="container gulabo-inner">
@@ -244,7 +244,7 @@
 
   <!-- ============ FRANCHISE ============ -->
   <section class="franchise" id="franchise">
-    <video class="franchise-video" autoplay loop muted playsinline preload="auto" poster="assets/franchise-xmas-tree-poster.webp">
+    <video class="franchise-video" muted loop playsinline preload="none" poster="assets/franchise-xmas-tree-poster.webp">
       <source src="assets/franchise-xmas-tree.mp4" type="video/mp4">
     </video>
     <div class="container franchise-inner">
@@ -342,24 +342,43 @@
       }, { passive: true });
       s.addEventListener('animationend', function (e) { if (e.animationName === 'sticker-wiggle') s.classList.remove('is-poked'); });
     });
-    // Section videos: make sure they autoplay and repeat, even where the browser
-    // holds back autoplay (Safari, iPhone Low Power Mode, data saver)
+    // Section videos: download only when about to scroll into view (the poster
+    // frame shows until then), then play and keep repeating, even where the
+    // browser holds back autoplay (Safari, iPhone Low Power Mode, data saver).
     document.querySelectorAll('.gulabo-video, .franchise-video').forEach(function (v) {
       v.muted = true; v.defaultMuted = true; v.loop = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-      function go() { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+      var started = false, inView = false;
+      function go() {
+        if (!started || !inView || document.hidden || !v.paused) return;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+      function start() {
+        if (started) return;
+        started = true;
+        v.preload = 'auto';
+        v.load();
+      }
       v.addEventListener('canplay', go);
       v.addEventListener('ended', function () { v.currentTime = 0; go(); });
-      v.addEventListener('pause', function () { if (!document.hidden && inView) setTimeout(go, 150); });
-      var inView = true;
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView) go(); }, { threshold: 0.15 }).observe(v);
-      }
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
-      ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) {
-        window.addEventListener(ev, go, { passive: true, once: true });
+      v.addEventListener('pause', function () { setTimeout(go, 150); });
+      document.addEventListener('visibilitychange', go);
+      ['touchstart', 'pointerdown', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, go, { passive: true });
       });
-      go();
+      if ('IntersectionObserver' in window) {
+        // begin downloading ~1 screen before it arrives
+        new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) start();
+        }, { rootMargin: '900px 0px' }).observe(v);
+        // play while visible, pause off-screen to save battery
+        new IntersectionObserver(function (es) {
+          inView = es[0].isIntersecting;
+          if (inView) go(); else if (!v.paused) v.pause();
+        }, { threshold: 0.1 }).observe(v);
+      } else {
+        inView = true; start();
+      }
     });
   </script>
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBp3CZ-foxgXKjOIV4Ab7EjwpWFmehkXZc&callback=initBKMap"></script>
