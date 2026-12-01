@@ -71,13 +71,18 @@
 
   <!-- ============ XMAS HERO ============ -->
   <section class="xmas-hero" aria-label="Christmas special: Merry Berry Crunch">
-    <img class="xmas-hero-img"
-         src="assets/xmas-hero-1720.webp"
-         srcset="assets/xmas-hero-800.webp 800w, assets/xmas-hero-1280.webp 1280w, assets/xmas-hero-1720.webp 1720w"
-         sizes="100vw"
-         width="1720" height="882"
-         fetchpriority="high"
-         alt="Merry Berry Crunch, the Christmas special from Bombay Kulfi Ice Creams: two pink berry scoops in a red Christmas cup beside a decorated tree">
+    <div class="xmas-hero-frame">
+      <img class="xmas-hero-img"
+           src="assets/xmas-hero-1720.webp"
+           srcset="assets/xmas-hero-800.webp 800w, assets/xmas-hero-1280.webp 1280w, assets/xmas-hero-1720.webp 1720w"
+           sizes="100vw"
+           width="1720" height="882"
+           fetchpriority="high"
+           alt="Merry Berry Crunch, the Christmas special from Bombay Kulfi Ice Creams: two pink berry scoops in a red Christmas cup beside a decorated tree">
+      <span class="xmas-sticker" aria-hidden="true">
+        <img src="assets/gulabo-sticker.webp" alt="" width="299" height="301">
+      </span>
+    </div>
   </section>
 
   <!-- ============ HERO ============ -->
@@ -315,6 +320,15 @@
   <script src="js/locator-sync.js"></script>
   <script src="js/main.js"></script>
   <script src="js/snow.js"></script>
+  <script>
+    // Gulabo sticker: tap to wiggle on touch screens (hover covers mice)
+    document.querySelectorAll('.xmas-sticker').forEach(function (s) {
+      s.addEventListener('touchstart', function () {
+        s.classList.remove('is-poked'); void s.offsetWidth; s.classList.add('is-poked');
+      }, { passive: true });
+      s.addEventListener('animationend', function (e) { if (e.animationName === 'sticker-wiggle') s.classList.remove('is-poked'); });
+    });
+  </script>
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBp3CZ-foxgXKjOIV4Ab7EjwpWFmehkXZc&callback=initBKMap"></script>
 </body>
 </html>

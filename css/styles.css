@@ -1469,3 +1469,54 @@ html, body {
   max-width: calc((100vh - var(--header-h) - 2 * var(--xh-pad)) * 1.95);
 }
 .xmas-hero + .hero { margin-top: 0; }
+.xmas-hero-frame {
+  position: relative;
+  width: 100%;
+  max-width: calc((100vh - var(--header-h) - 2 * var(--xh-pad)) * 1.95);
+}
+.xmas-hero-frame .xmas-hero-img { max-width: 100%; }
+
+/* Gulabo sticker beside the scoops */
+.xmas-sticker {
+  position: absolute;
+  left: 83.5%;
+  top: 9%;
+  width: 12%;
+  aspect-ratio: 299 / 301;
+  transform: rotate(10deg);
+  animation: sticker-bob 3.2s ease-in-out infinite;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 2;
+}
+.xmas-sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.35));
+  transition: transform .25s cubic-bezier(.3,1.6,.5,1), filter .25s ease;
+  transform-origin: 50% 85%;
+}
+.xmas-sticker:hover img,
+.xmas-sticker.is-poked img {
+  transform: scale(1.18) rotate(-6deg) translateY(-6%);
+  filter: drop-shadow(0 14px 14px rgba(0,0,0,.4));
+}
+.xmas-sticker:hover,
+.xmas-sticker.is-poked { animation: sticker-wiggle .6s ease-in-out; }
+
+@keyframes sticker-bob {
+  0%, 100% { transform: rotate(10deg) translateY(0); }
+  50%      { transform: rotate(7deg) translateY(-5%); }
+}
+@keyframes sticker-wiggle {
+  0%   { transform: rotate(10deg); }
+  20%  { transform: rotate(-8deg); }
+  40%  { transform: rotate(14deg); }
+  60%  { transform: rotate(-4deg); }
+  80%  { transform: rotate(8deg); }
+  100% { transform: rotate(6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-sticker, .xmas-sticker:hover, .xmas-sticker.is-poked { animation: none; }
+}
