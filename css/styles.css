@@ -1962,3 +1962,39 @@ html.sc-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .bk-bulb, .bk-glow, .celebrate-star { animation: none; }
 }
+
+/* ============ Xmas: Gulabo's Spotify playlist button ============ */
+.gulabo-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.btn-spotify {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px 10px 14px;
+  background: #000000;
+  color: #FFFFFF;
+  border-color: var(--black);
+  border-radius: 999px;
+  box-shadow: var(--shadow-pop);
+}
+.btn-spotify:hover { box-shadow: 6px 6px 0 var(--black); }
+.spotify-icon { width: 30px; height: 30px; flex-shrink: 0; display: block; }
+.spotify-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font: 700 16px/1.1 var(--font-sans);
+  white-space: nowrap;
+}
+.spotify-text small {
+  font: italic 400 12px/1.2 var(--font-serif);
+  color: #1ED760;
+  margin-bottom: 2px;
+}
+@media (max-width: 1024px) {
+  .gulabo-ctas { justify-content: center; }
+}
