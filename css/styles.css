@@ -1889,6 +1889,6 @@ html.sc-locked { overflow: hidden; }
     max-width: 560px;
     height: auto;
     border-radius: 22px;
-    margin: 8px auto 56px;
+    margin: 48px auto 0; /* video sits above the text on phones */
   }
 }
