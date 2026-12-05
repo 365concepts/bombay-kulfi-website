@@ -183,6 +183,17 @@ const BK_MENU = [
           'Kit-Kat Break', 'Gems Overload']
       }
     ]
+  },
+  {
+    tab: 'Hot Chocolate',
+    image: 'assets/Hot-Chocolate.png',
+    tagline: 'Thick, warm and crowned with three marshmallows.',
+    columns: [
+      {
+        title: '',
+        items: [{ name: 'Hot Chocolate', note: 'with 3 marshmallows on top' }]
+      }
+    ]
   }
 ];
 
