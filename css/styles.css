@@ -2032,8 +2032,35 @@ html.sc-locked { overflow: hidden; }
   color: #1ED760;
   margin-bottom: 2px;
 }
+/* Sticker.ly: official logo lockup (icon + wordmark) on white, as Sticker.ly shows it */
+.btn-stickerly {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 24px 6px 18px;
+  background: #FFFFFF;
+  color: #0D52FF;
+  border-color: var(--black);
+  border-radius: 999px;
+  box-shadow: var(--shadow-pop);
+}
+.btn-stickerly:hover { box-shadow: 6px 6px 0 var(--black); }
+.stickerly-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  white-space: nowrap;
+}
+.stickerly-text small {
+  font: italic 400 12px/1.2 var(--font-serif);
+  color: #0D52FF;
+  margin: 0 0 2px 1px;
+}
+.stickerly-logo { display: block; width: 98px; height: auto; }
+/* Find Gulabo on its own row; the two app buttons pair up beneath it */
+.gulabo-ctas .btn-cream { margin-right: 100%; flex-shrink: 0; }
 @media (max-width: 1024px) {
   .gulabo-ctas { justify-content: center; }
+  .gulabo-ctas .btn-cream { margin-right: 0; }
 }
 
 /* ============ Founder talk (TEDxICEAS) ============ */
