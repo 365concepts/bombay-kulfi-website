@@ -111,7 +111,7 @@ const BK_MENU = [
   },
   {
     tab: 'Seasonal Treats',
-    image: 'assets/Seasonal-Treats.png',
+    image: 'assets/Merry-Berry-Crunch.png',
     tagline: 'Fresh from the season. Gone before you know it.',
     columns: [
       {

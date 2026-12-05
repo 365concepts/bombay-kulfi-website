@@ -74,12 +74,15 @@
   <section class="xmas-hero" aria-label="Christmas special: Merry Berry Crunch">
     <div class="xmas-hero-frame">
       <img class="xmas-hero-img"
-           src="assets/xmas-hero-1720.webp"
-           srcset="assets/xmas-hero-800.webp 800w, assets/xmas-hero-1280.webp 1280w, assets/xmas-hero-1720.webp 1720w"
+           src="assets/xmas-hero-v2-1720.webp"
+           srcset="assets/xmas-hero-v2-800.webp 800w, assets/xmas-hero-v2-1280.webp 1280w, assets/xmas-hero-v2-1720.webp 1720w"
            sizes="100vw"
-           width="1720" height="882"
+           width="1720" height="881"
            fetchpriority="high"
            alt="Merry Berry Crunch, the Christmas special from Bombay Kulfi Ice Creams: two pink berry scoops in a red Christmas cup beside a decorated tree">
+      <span class="xmas-limited" role="img" aria-label="Limited edition">
+        <img src="assets/limited-edition.webp" alt="" width="345" height="164">
+      </span>
       <span class="xmas-sticker" aria-hidden="true">
         <img src="assets/gulabo-sticker.webp" alt="" width="299" height="301">
       </span>
@@ -357,12 +360,14 @@
   <script src="js/snow.js"></script>
   <script src="js/celebrate.js"></script>
   <script>
-    // Gulabo sticker: tap to wiggle on touch screens (hover covers mice)
-    document.querySelectorAll('.xmas-sticker').forEach(function (s) {
+    // Hero stickers (Gulabo, Limited edition): tap to wiggle on touch screens (hover covers mice)
+    document.querySelectorAll('.xmas-sticker, .xmas-limited').forEach(function (s) {
       s.addEventListener('touchstart', function () {
         s.classList.remove('is-poked'); void s.offsetWidth; s.classList.add('is-poked');
       }, { passive: true });
-      s.addEventListener('animationend', function (e) { if (e.animationName === 'sticker-wiggle') s.classList.remove('is-poked'); });
+      s.addEventListener('animationend', function (e) {
+        if (e.animationName === 'sticker-wiggle' || e.animationName === 'limited-shake') s.classList.remove('is-poked');
+      });
     });
     // Section videos: download only when about to scroll into view (the poster
     // frame shows until then), then play and keep repeating, even where the
