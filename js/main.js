@@ -69,9 +69,9 @@ const BK_MENU = [
       {
         title: 'Sticks',
         items: ['Malai', 'Kesar Pista', 'Mango', 'Badam Pista', 'Pista', 'Chocolate',
-          'Black Currant', 'Butterscotch', 'Strawberry', 'Paan Masala',
+          'Blackcurrant', 'Butterscotch', 'Strawberry', 'Paan Masala',
           'Mango Gulkand 2 in 1', 'Choco Strawberry 2 in 1', 'Rangeela 4 in 1',
-          'High Protein Malai']
+          'Whey Protein Malai']
       },
       {
         title: 'Slice',
@@ -95,7 +95,7 @@ const BK_MENU = [
         items: [
           'Tender Coconut', { name: 'Tender Coconut', note: 'Sugar Free' },
           'Calcutta Paan', { name: 'Calcutta Paan', note: 'Sugar Free' },
-          'Chocochip', { name: 'Chocochip', note: 'Sugar Free' },
+          'Choco Chip', { name: 'Choco Chip', note: 'Sugar Free' },
           'Shahi Gulab', 'Anjeer', 'Oreo', 'Roasted Almond'
         ]
       },
@@ -117,7 +117,8 @@ const BK_MENU = [
       {
         title: 'Seasonal Flavours',
         items: ['Alphonso Mango', 'Thandai', 'Jackfruit', 'Kala Jamun', 'Sitaphal',
-          'Chickoo', 'Black Grapes', 'Litchi', 'Strawberry']
+          'Chickoo', 'Litchi', 'Strawberry', 'Merry Berry Crunch',
+          'Tiranga Kulfi']
       }
     ]
   },
@@ -166,7 +167,7 @@ const BK_MENU = [
     columns: [
       {
         title: 'Sundaes',
-        items: ['Jelly Belly', 'Tiramisu', 'Cookie Monster', 'Death By Chocolate', 'Chocoland']
+        items: ['Jelly Belly', 'Tiramisu', 'Cookie Monster', 'Death By Chocolate', 'Chocoland', 'Go Nutz']
       }
     ]
   },
@@ -178,19 +179,8 @@ const BK_MENU = [
       {
         title: 'Mouthful Waffles',
         items: ['Asli Milk Chocolate', 'Choco Blockbuster', 'White Chocolate', 'Biscoff Blast',
-          'Naughty Nutella', 'Teen Guna Lagaan (Triple Chocolate)', 'Cookie & Cream', 'Oreo Rama',
+          'Naughty Nutella', 'Teen Guna Lagaan', 'Cookie & Cream', 'Oreo Rama',
           'Kit-Kat Break', 'Gems Overload']
-      }
-    ]
-  },
-  {
-    tab: 'Hot Chocolate',
-    image: 'assets/Hot-Chocolate.png',
-    tagline: 'Thick, warm and crowned with three marshmallows.',
-    columns: [
-      {
-        title: '',
-        items: [{ name: 'Hot Chocolate', note: 'with 3 marshmallows on top' }]
       }
     ]
   }
