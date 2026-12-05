@@ -510,7 +510,7 @@ const BK_MENU = [
     if (!matched.length) {
       const li = document.createElement('li');
       li.className = 'no-results';
-      li.textContent = 'No outlets found — Gulaabo is on her way!';
+      li.textContent = 'No outlets found — Gulabo is on her way!';
       listEl.appendChild(li);
       if (map) {
         map.setCenter({ lat: 21.5, lng: 79 });
