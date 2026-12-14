@@ -487,7 +487,9 @@ const BK_MENU = [
 
   function matchesFilter(o) {
     const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-    const zoneOk = activeZone === 'all' || o.zone === activeZone;
+    const isSoon = !!o.status && o.status !== 'Open Now';
+    const zoneOk = activeZone === 'all' ||
+      (activeZone === 'upcoming' ? isSoon : o.zone === activeZone);
     const textOk = !query ||
       o.name.toLowerCase().includes(query) ||
       o.city.toLowerCase().includes(query) ||
