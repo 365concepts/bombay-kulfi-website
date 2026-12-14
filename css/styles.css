@@ -802,6 +802,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--cream-warm);
   box-shadow: 3px 3px 0 var(--black);
 }
+.chip[data-zone="upcoming"].is-active { background: var(--purple); }
 .locator-list {
   border: 2px solid var(--black);
   border-radius: 9px;
