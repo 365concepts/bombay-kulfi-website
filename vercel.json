@@ -3,9 +3,26 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/locator", "destination": "/#locator", "permanent": true },
-    { "source": "/locator/", "destination": "/#locator", "permanent": true }
-  ],
-  "routes": [
-    { "src": "/(.*)", "dest": "/$1" }
+    { "source": "/locator/", "destination": "/#locator", "permanent": true },
+    { "source": "/stores", "destination": "/#locator", "permanent": true },
+    { "source": "/stores/", "destination": "/#locator", "permanent": true },
+    { "source": "/store-locator", "destination": "/#locator", "permanent": true },
+    { "source": "/store-locator/", "destination": "/#locator", "permanent": true },
+    { "source": "/menu", "destination": "/#flavours", "permanent": true },
+    { "source": "/menu/", "destination": "/#flavours", "permanent": true },
+    { "source": "/franchise", "destination": "/#franchise", "permanent": true },
+    { "source": "/franchise/", "destination": "/#franchise", "permanent": true },
+    { "source": "/about", "destination": "/#about", "permanent": true },
+    { "source": "/about/", "destination": "/#about", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/contact/", "destination": "/#contact", "permanent": true },
+    { "source": "/contact-us", "destination": "/#contact", "permanent": true },
+    { "source": "/contact-us/", "destination": "/#contact", "permanent": true },
+    { "source": "/party-orders", "destination": "/#contact", "permanent": true },
+    { "source": "/party-orders/", "destination": "/#contact", "permanent": true },
+    { "source": "/thank-you", "destination": "/", "permanent": true },
+    { "source": "/thank-you/", "destination": "/", "permanent": true },
+    { "source": "/chota-break", "destination": "/", "permanent": true },
+    { "source": "/chota-break/", "destination": "/", "permanent": true }
   ]
 }
