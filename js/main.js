@@ -460,10 +460,14 @@ const BK_MENU = [
     if (!map || !window.google || !google.maps) return;
 
     // Clear existing markers
-    markers.forEach(m => m.setMap(null));
+    markers.forEach(m => m && m.setMap(null));
     markers = [];
 
     outlets.forEach((o, i) => {
+      if (o.lat == null || o.lng == null) {
+        markers.push(null); // keeps markers in step with outlets
+        return;
+      }
       const isSoon = o.status && o.status !== 'Open Now';
       const marker = new google.maps.Marker({
         position: { lat: o.lat, lng: o.lng },

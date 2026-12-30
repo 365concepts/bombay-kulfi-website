@@ -7,12 +7,13 @@
    ========================================================================== */
 
 const BK_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1ITOa7SWMK3JfHMn3n5tdF99SFrhBkqvZUaWt3hiVXzc/export?format=csv';
-const BK_CACHE_KEY = 'bk_outlets_cache_v3';
+const BK_CACHE_KEY = 'bk_outlets_cache_v4';
 const BK_CACHE_TIME_KEY = 'bk_outlets_last_sync';
 
 // Known coordinates for Indian cities and International locations
 const BK_CITY_COORDS = {
   'ahilyanagar': [19.09, 74.74],
+  'ahmedabad': [23.02, 72.57],
   'ajmer': [26.45, 74.64],
   'amritsar': [31.63, 74.87],
   'anand': [22.56, 72.95],
@@ -49,26 +50,32 @@ const BK_CITY_COORDS = {
   'jamnagar': [22.47, 70.06],
   'jodhpur': [26.28, 73.02],
   'kolkata': [22.57, 88.36],
+  'lucknow': [26.85, 80.95],
   'madgaon': [15.27, 73.96],
   'margao': [15.27, 73.96],
   'mirzapur': [25.15, 82.57],
+  'moga': [30.82, 75.17],
   'mumbai': [19.08, 72.88],
   'nagpur': [21.15, 79.09],
   'navi mumbai': [19.03, 73.02],
   'new delhi': [28.61, 77.21],
   'delhi': [28.61, 77.21],
   'noida': [28.57, 77.33],
+  'panaji': [15.49, 73.83],
   'pathankot': [32.27, 75.65],
   'patna': [25.61, 85.14],
   'pimpri-chinchwad': [18.63, 73.80],
   'ponda': [15.40, 74.02],
   'pune': [18.52, 73.86],
   'secunderabad': [17.44, 78.50],
+  'silvassa': [20.27, 73.01],
   'solan': [30.91, 77.10],
   'solapur': [17.66, 75.91],
   'surat': [21.17, 72.83],
+  'thane': [19.22, 72.98],
   'theni': [10.01, 77.48],
   'tiruppur': [11.11, 77.34],
+  'tirupur': [11.11, 77.34],
   'uchakkada': [8.40, 77.01],
   'ujjain': [23.18, 75.78],
   'vapi': [20.37, 72.90],
@@ -185,11 +192,14 @@ function transformSheetData(csvText) {
     const stateKey = state.toLowerCase();
 
     // Coordinate resolution
-    let coords = BK_CITY_COORDS[cityKey];
+    const exact = BK_STORE_COORDS[maps];
+    let coords = exact || BK_CITY_COORDS[cityKey];
     if (!coords) {
-      // Try resolving by branch name or address
+      // Try resolving by branch name or address. Whole words only, so that
+      // "Hiranandani" does not match "Anand".
       for (const k in BK_CITY_COORDS) {
-        if (address.toLowerCase().includes(k) || name.toLowerCase().includes(k)) {
+        const word = new RegExp('\\b' + k + '\\b', 'i');
+        if (word.test(address) || word.test(name)) {
           coords = BK_CITY_COORDS[k];
           break;
         }
@@ -197,21 +207,21 @@ function transformSheetData(csvText) {
     }
 
     if (!coords) {
+      // Listed without a pin: no pin is better than one in the wrong city
       console.warn('[BK Sync] No coordinates found for city:', city, rawName);
-      coords = [20.5937, 78.9629]; // Default center of India fallback
     }
 
     // Zone determination
     let zone = BK_STATE_ZONES[stateKey] || 'south';
     if (cityKey === 'singapore' || stateKey === 'singapore') zone = 'int';
 
-    // Jitter calculation for multiple outlets in same city
-    const k = cityCount[cityKey] || 0;
-    cityCount[cityKey] = k + 1;
+    // Jitter for outlets placed by city, so their pins do not overlap
+    const k = exact ? 0 : (cityCount[cityKey] || 0);
+    if (!exact) cityCount[cityKey] = k + 1;
 
-    let lat = coords[0];
-    let lng = coords[1];
-    if (k > 0) {
+    let lat = coords ? coords[0] : null;
+    let lng = coords ? coords[1] : null;
+    if (coords && k > 0) {
       const angle = k * 2.399;
       const rOffset = 0.012 + 0.004 * k;
       lat = lat + rOffset * Math.cos(angle);
@@ -226,8 +236,8 @@ function transformSheetData(csvText) {
       address: address,
       maps: maps,
       status: status,
-      lat: Math.round(lat * 10000) / 10000,
-      lng: Math.round(lng * 10000) / 10000
+      lat: coords ? Math.round(lat * 100000) / 100000 : null,
+      lng: coords ? Math.round(lng * 100000) / 100000 : null
     });
   }
 
@@ -249,7 +259,11 @@ function getInitialOutlets() {
   } catch (e) {
     console.warn('[BK Sync] Could not read local cache:', e);
   }
-  return typeof BK_OUTLETS !== 'undefined' ? BK_OUTLETS : [];
+  if (typeof BK_OUTLETS === 'undefined') return [];
+  return BK_OUTLETS.map(o => {
+    const exact = BK_STORE_COORDS[o.maps];
+    return exact ? { ...o, lat: exact[0], lng: exact[1] } : o;
+  });
 }
 
 /**
